@@ -205,59 +205,21 @@ export function useDeckBuilder(deckId: string) {
     setFilters({ ink: "", type: "", rarity: "", setCode: "" });
   }, []);
 
-  const addCardToDeck = useCallback(
-    (card: LorcanaCard) => {
-      setCards((prev) => {
-        const existing = prev.find((c) => c.cardId === String(card.id));
-        let newCards: DeckCardWithDetails[];
-
-        if (existing) {
-          if (existing.quantity >= 4) return prev;
-          newCards = prev.map((c) =>
-            c.cardId === String(card.id)
-              ? { ...c, quantity: c.quantity + 1 }
-              : c,
-          );
-        } else {
-          const currentInks = new Set<string>();
-          prev.forEach((c) => {
-            if (c.details?.ink) currentInks.add(c.details.ink.toLowerCase());
-          });
-
-          if (card.ink) {
-            const newInk = card.ink.toLowerCase();
-            if (!currentInks.has(newInk) && currentInks.size >= 2) {
-              setShowInkWarning(true);
-              return prev;
-            }
-          }
-
-          newCards = [
-            ...prev,
-            {
-              cardId: String(card.id),
-              name: card.name || "Unknown",
-              quantity: 1,
-              details: card,
-            },
-          ];
-        }
-
-        setDirty(true);
-        saveDraft(deckId, {
-          name: deckName,
-          description: deckDescription,
-          format: deckFormat,
-          strategy: deckStrategy,
-          tier: deckTier,
-          cards: newCards.map((c) => ({
-            cardId: c.cardId,
-            name: c.name,
-            quantity: c.quantity,
-          })),
-        });
-
-        return newCards;
+  const commitCards = useCallback(
+    (newCards: DeckCardWithDetails[]) => {
+      setCards(newCards);
+      setDirty(true);
+      saveDraft(deckId, {
+        name: deckName,
+        description: deckDescription,
+        format: deckFormat,
+        strategy: deckStrategy,
+        tier: deckTier,
+        cards: newCards.map((c) => ({
+          cardId: c.cardId,
+          name: c.name,
+          quantity: c.quantity,
+        })),
       });
     },
     [
@@ -270,82 +232,70 @@ export function useDeckBuilder(deckId: string) {
       saveDraft,
       setDirty,
     ],
+  );
+
+  const addCardToDeck = useCallback(
+    (card: LorcanaCard) => {
+      const cardId = String(card.id);
+      const existing = cards.find((c) => c.cardId === cardId);
+
+      if (existing) {
+        if (existing.quantity >= 4) return;
+        commitCards(
+          cards.map((c) =>
+            c.cardId === cardId ? { ...c, quantity: c.quantity + 1 } : c,
+          ),
+        );
+        return;
+      }
+
+      const currentInks = new Set<string>();
+      cards.forEach((c) => {
+        if (c.details?.ink) currentInks.add(c.details.ink.toLowerCase());
+      });
+
+      if (card.ink) {
+        const newInk = card.ink.toLowerCase();
+        if (!currentInks.has(newInk) && currentInks.size >= 2) {
+          setShowInkWarning(true);
+          return;
+        }
+      }
+
+      commitCards([
+        ...cards,
+        {
+          cardId,
+          name: card.name || "Unknown",
+          quantity: 1,
+          details: card,
+        },
+      ]);
+    },
+    [cards, commitCards],
   );
 
   const removeCardFromDeck = useCallback(
     (cardId: string) => {
-      setCards((prev) => {
-        const existing = prev.find((c) => c.cardId === cardId);
-        let newCards: DeckCardWithDetails[];
-        if (existing && existing.quantity > 1) {
-          newCards = prev.map((c) =>
-            c.cardId === cardId ? { ...c, quantity: c.quantity - 1 } : c,
-          );
-        } else {
-          newCards = prev.filter((c) => c.cardId !== cardId);
-        }
+      const existing = cards.find((c) => c.cardId === cardId);
+      if (!existing) return;
 
-        setDirty(true);
-        saveDraft(deckId, {
-          name: deckName,
-          description: deckDescription,
-          format: deckFormat,
-          strategy: deckStrategy,
-          tier: deckTier,
-          cards: newCards.map((c) => ({
-            cardId: c.cardId,
-            name: c.name,
-            quantity: c.quantity,
-          })),
-        });
-
-        return newCards;
-      });
+      commitCards(
+        existing.quantity > 1
+          ? cards.map((c) =>
+              c.cardId === cardId ? { ...c, quantity: c.quantity - 1 } : c,
+            )
+          : cards.filter((c) => c.cardId !== cardId),
+      );
     },
-    [
-      deckId,
-      deckName,
-      deckDescription,
-      deckFormat,
-      deckStrategy,
-      deckTier,
-      saveDraft,
-      setDirty,
-    ],
+    [cards, commitCards],
   );
 
   const removeAllFromDeck = useCallback(
     (cardId: string) => {
-      setCards((prev) => {
-        const newCards = prev.filter((c) => c.cardId !== cardId);
-
-        setDirty(true);
-        saveDraft(deckId, {
-          name: deckName,
-          description: deckDescription,
-          format: deckFormat,
-          strategy: deckStrategy,
-          tier: deckTier,
-          cards: newCards.map((c) => ({
-            cardId: c.cardId,
-            name: c.name,
-            quantity: c.quantity,
-          })),
-        });
-
-        return newCards;
-      });
+      commitCards(cards.filter((c) => c.cardId !== cardId));
     },
-    [
-      deckId,
-      deckName,
-      deckDescription,
-      deckFormat,
-      deckStrategy,
-      deckTier,
-      saveDraft,
-      setDirty,
-    ],
+    [cards, commitCards],
   );
 
   const stats = useMemo<DeckStats>(() => {

@@ -234,7 +234,7 @@ export default function GalleryCardModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-10 flex items-center justify-center p-[clamp(16px,4vw,32px)]">
+      <div className="fixed inset-0 z-[60] flex items-center justify-center p-[clamp(16px,4vw,32px)]">
         <div
           className="absolute inset-0 bg-[rgba(18,16,15,0.55)] backdrop-blur-[2px]"
           onClick={onClose}
@@ -271,8 +271,8 @@ export default function GalleryCardModal({
             <CardArtwork
               image={getImage(selected)}
               alt={cardName}
-              wrapperClassName="aspect-[5/7] w-full max-w-[360px] overflow-hidden rounded-[16px] max-[900px]:mx-auto max-[900px]:mt-2"
-              imageClassName="h-full w-full object-cover"
+              wrapperClassName="aspect-[5/7] w-full max-w-[360px] self-start overflow-hidden rounded-[16px] max-[900px]:mx-auto max-[900px]:mt-2 max-[900px]:self-center"
+              imageClassName="h-full w-full object-contain"
             />
             <div className="flex h-full flex-col max-[900px]:text-center">
               <div className="mb-3 mt-3 flex flex-col gap-3.5">
