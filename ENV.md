@@ -16,4 +16,4 @@ DATABASE_URL=postgresql://biblioLor_user:biblioLor_pass@localhost:5432/biblioLor
 
 # Anthropic API Key (Claude Vision)
 
-NEXT_PUBLIC_ANTHROPIC_API_KEY=
+ANTHROPIC_API_KEY=

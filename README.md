@@ -93,7 +93,7 @@ app/
 | `DIRECT_URL`                    | URL para migraciones Prisma                     |
 | `NEXT_PUBLIC_SUPABASE_URL`      | Endpoint de tu proyecto Supabase                |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Key pública de Supabase                         |
-| `NEXT_PUBLIC_ANTHROPIC_API_KEY` | Para el servicio de OCR                         |
+| `ANTHROPIC_API_KEY`             | Para el servicio de OCR (solo servidor)         |
 
 ## Usuarios de Prueba
 

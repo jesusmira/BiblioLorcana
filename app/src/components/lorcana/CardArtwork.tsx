@@ -2,6 +2,12 @@
 
 import Image from "next/image";
 
+// Proporción 5:7 de las cartas de Lorcana. Dar dimensiones explícitas (en vez
+// de `fill`) evita el aviso de imágenes diferidas sin tamaño; el posicionado
+// absoluto mantiene el mismo comportamiento visual que `fill`.
+const CARD_IMAGE_WIDTH = 500;
+const CARD_IMAGE_HEIGHT = 700;
+
 interface CardArtworkProps {
   image: string;
   alt: string;
@@ -59,7 +65,14 @@ export default function CardArtwork({
       <div
         className={`${wrapperClassName} relative flex items-center justify-center bg-[var(--surface-soft)]`}
       >
-        <img src={image} alt={alt} className={imageClassName} />
+        <img
+          src={image}
+          alt={alt}
+          width={CARD_IMAGE_WIDTH}
+          height={CARD_IMAGE_HEIGHT}
+          loading={loading}
+          className={imageClassName}
+        />
       </div>
     );
   }
@@ -70,9 +83,10 @@ export default function CardArtwork({
         <Image
           src={image}
           alt={alt}
-          fill
+          width={CARD_IMAGE_WIDTH}
+          height={CARD_IMAGE_HEIGHT}
           sizes={sizes}
-          className={imageClassName}
+          className={`absolute inset-0 h-full w-full ${imageClassName}`}
           loading={loading}
           priority={priority}
         />

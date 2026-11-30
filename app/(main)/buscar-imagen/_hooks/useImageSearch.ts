@@ -11,6 +11,7 @@ interface OcrData {
   name: string;
   subtitle: string;
   number: string;
+  setCode: string;
   isPromo: boolean;
 }
 
@@ -78,8 +79,8 @@ export function useImageSearch(): UseImageSearchReturn {
         return;
       }
 
-      const { name, subtitle, number, isPromo } = resultData.data;
-      setOcrData({ name, subtitle, number, isPromo });
+      const { name, subtitle, number, setCode, isPromo } = resultData.data;
+      setOcrData({ name, subtitle, number, setCode: setCode ?? "", isPromo });
 
       if (name) {
         setIsSearching(true);
@@ -87,6 +88,7 @@ export function useImageSearch(): UseImageSearchReturn {
           name,
           subtitle,
           number,
+          setCode,
           isPromo,
         });
         setIsSearching(false);

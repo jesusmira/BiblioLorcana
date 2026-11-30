@@ -51,6 +51,8 @@ export default function UserMenu() {
           <img
             src={user.image}
             alt={user.name}
+            width={32}
+            height={32}
             className="h-8 w-8 rounded-full object-cover ring-1 ring-[var(--stroke)]"
           />
         ) : (

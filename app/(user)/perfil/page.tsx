@@ -116,6 +116,8 @@ export default function PerfilPage() {
                 <img
                   src={perfilData?.avatarUrl || user?.image || ""}
                   alt={perfilData?.name || user?.name || ""}
+                  width={96}
+                  height={96}
                   className="h-24 w-24 rounded-full object-cover ring-2 ring-[var(--stroke)]"
                 />
               ) : (

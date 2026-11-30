@@ -117,6 +117,8 @@ export function EditProfileModal({
                   <img
                     src={avatarUrl}
                     alt="Avatar"
+                    width={96}
+                    height={96}
                     className="h-full w-full object-cover"
                   />
                 ) : (

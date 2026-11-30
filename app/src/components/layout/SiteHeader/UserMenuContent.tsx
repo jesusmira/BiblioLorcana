@@ -66,6 +66,8 @@ export function UserMenuContent({
             <img
               src={user.image}
               alt={user.name}
+              width={40}
+              height={40}
               className="h-10 w-10 rounded-full object-cover ring-1 ring-[var(--stroke)]"
             />
           ) : (

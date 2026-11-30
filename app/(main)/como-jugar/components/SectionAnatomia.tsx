@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { AnatomyPoint } from "./AnatomyPoint";
 
 interface Point {
@@ -33,10 +35,14 @@ export function SectionAnatomia({ data }: SectionAnatomiaProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="relative mx-auto max-w-xs group">
           <div className="absolute -inset-4 bg-[var(--accent)] opacity-10 blur-xl group-hover:opacity-20 transition duration-500" />
-          <img
+          <Image
             src={data.cardImage}
             alt={data.cardAlt}
-            className="relative rounded-[20px] shadow-2xl border border-[var(--stroke)]"
+            width={320}
+            height={448}
+            sizes="320px"
+            loading="lazy"
+            className="relative h-auto w-full rounded-[20px] shadow-2xl border border-[var(--stroke)]"
           />
           <div className="absolute -top-4 -left-8 bg-[var(--surface-strong)] border border-[var(--accent)] px-3 py-1 rounded-lg text-xs font-bold text-[var(--accent)] shadow-lg">
             {data.labels.coste}

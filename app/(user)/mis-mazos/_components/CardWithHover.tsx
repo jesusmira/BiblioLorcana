@@ -49,6 +49,8 @@ export function CardWithHover({ card, children }: CardWithHoverProps) {
           <img
             src={imageUrl}
             alt={card?.name || ""}
+            width={300}
+            height={450}
             className="h-[450px] aspect-[2/3] rounded-xl shadow-2xl block object-contain"
             style={{ height: "450px", width: "300px" }}
           />
